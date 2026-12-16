@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>you.</title>
+  <meta name="description" content="this website has been retired. you know what you did.">
+  <meta property="og:title" content="you.">
+  <meta property="og:description" content="this website has been retired. you know what you did.">
+  <meta property="og:image" content="/you.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; background: #000; overflow: hidden; }
+    body {
+      display: grid; place-items: center;
+      font-family: Impact, "Anton", "Arial Black", sans-serif;
+      color: #fff; text-transform: uppercase;
+      cursor: crosshair;
+    }
+    /* blurred copy of the image fills the screen behind the real one */
+    .bg {
+      position: fixed; inset: -10%;
+      background: url(/you.jpg) center / cover;
+      filter: blur(40px) saturate(1.6) brightness(.45);
+    }
+    .stage {
+      position: relative;
+      width: min(92vw, 92vh * 736 / 681);
+      aspect-ratio: 736 / 681;
+      animation: zoom 6s cubic-bezier(.2,.9,.2,1) both, shake .45s 1.2s steps(2) 3;
+    }
+    .stage img {
+      width: 100%; height: 100%; display: block;
+      border-radius: 6px;
+      box-shadow: 0 0 0 2px #fff2, 0 30px 120px #000;
+    }
+    .stage:active { animation: shake .3s steps(2) infinite; }
+    .cap {
+      position: absolute; left: 0; right: 0;
+      text-align: center; padding: 0 4%;
+      font-size: clamp(1.4rem, 6vmin, 4rem); line-height: 1.05;
+      letter-spacing: .02em;
+      -webkit-text-stroke: .06em #000; paint-order: stroke fill;
+      text-shadow: 0 .05em .15em #000a;
+    }
+    .top { top: 3%; }
+    .bottom { bottom: 3%; opacity: 0; animation: appear .01s 1.2s forwards; }
+    .fine {
+      position: fixed; bottom: 10px; width: 100%; text-align: center;
+      font: 11px/1.4 ui-monospace, Menlo, monospace; text-transform: none;
+      color: #fff6; letter-spacing: .05em;
+    }
+    @keyframes zoom { from { transform: scale(.6) rotate(-4deg); opacity: 0; } 12% { opacity: 1; } to { transform: scale(1) rotate(0); } }
+    @keyframes shake {
+      0%   { translate: -6px 4px;  rotate: -1deg; }
+      50%  { translate: 7px -5px;  rotate: 1.2deg; }
+      100% { translate: 0 0; rotate: 0deg; }
+    }
+    @keyframes appear { to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .stage, .stage:active, .bottom { animation: none; opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <main class="stage">
+    <img src="/you.jpg" width="736" height="681" alt="A blurry, screaming white cat beside a yellow emoji hand pointing straight at you.">
+    <p class="cap top">this website has been retired</p>
+    <p class="cap bottom">and it's your fault</p>
+  </main>
+  <p class="fine">0 dependencies. 0 security advisories. 1 cat.</p>
+</body>
+</html>
